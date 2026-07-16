@@ -1,0 +1,19 @@
+services:
+  airwatch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: airwatch:latest
+    container_name: airwatch
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_PATH=/data/airwatch.db
+      - PORT=8000
+      - FRONTEND_DIST=/app/frontend/dist
+    volumes:
+      - airwatch-data:/data
+    restart: unless-stopped
+
+volumes:
+  airwatch-data:
